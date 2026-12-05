@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to Tweaks for YouTube.
+
+## [1.0.9] - 2026-12-05
+
+### Added
+- **Default quality**: pick the quality every video starts at (Auto, Highest, or 144p up to 8K). If a video doesn't have it, the next quality below is used. Changing the quality for one video still works.
+- **Force no autoplay**: the next video never starts on its own. Turning autoplay on yourself keeps it on for that video.
+- **Mono audio**: mixes left and right into one channel, for one earbud or videos with sound on only one side.
+
+### Changed
+- **Force no subtitles**: subtitles you turn on yourself (CC button, <kbd>C</kbd> or the Settings menu) now stay on for that video. Only subtitles YouTube turns on by itself are switched off, and the next video starts with them off again.
+
+## [1.0.8] - 2026-11-27
+
+### Added
+- **Force no subtitles**: keeps subtitles off.
+- **Remember paused state**: a paused video stays paused after reloading the page or reopening the browser.
+
+[1.0.9]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
+[1.0.8]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
