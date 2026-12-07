@@ -2,6 +2,11 @@
 
 All notable changes to Tweaks for YouTube.
 
+## [1.1.0] - 2026-12-07
+
+### Fixed
+- Clicking the video while the Tweaks menu is open now only closes the menu, like YouTube's Settings menu. It no longer plays or pauses the video.
+
 ## [1.0.9] - 2026-12-05
 
 ### Added
@@ -18,5 +23,6 @@ All notable changes to Tweaks for YouTube.
 - **Force no subtitles**: keeps subtitles off.
 - **Remember paused state**: a paused video stays paused after reloading the page or reopening the browser.
 
+[1.1.0]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
 [1.0.9]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
 [1.0.8]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh

@@ -479,11 +479,24 @@ function closePanel(focusButton = false) {
   if (focusButton) btn?.focus();
 }
 
+let swallowClick = false;
 document.addEventListener('pointerdown', (e) => {
+  swallowClick = false;
   if (!isPanelOpen()) return;
   if (panel.contains(e.target) || e.target.closest?.(`.${MENU_CLASS}`)) return;
   closePanel();
+  if (player?.contains(e.target) && !e.target.closest('.ytp-chrome-bottom, .ytp-chrome-top')) {
+    swallowClick = true;
+    e.stopImmediatePropagation();
+  }
 }, true);
+for (const type of ['mousedown', 'mouseup', 'pointerup', 'click', 'dblclick']) {
+  document.addEventListener(type, (e) => {
+    if (!swallowClick) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  }, true);
+}
 document.addEventListener('fullscreenchange', () => closePanel());
 
 function renderUI() {

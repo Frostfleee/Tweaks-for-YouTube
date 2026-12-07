@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tweaks for YouTube",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "description": "Volume boost, any speed, default quality, instant ad and sponsor skips, original audio, no subtitles or autoplay, and more.",
   "permissions": ["storage"],
   "host_permissions": ["https://www.youtube.com/*"],
