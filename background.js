@@ -24,13 +24,14 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
   if (change.status === 'complete' && tab.url?.startsWith(YOUTUBE)) checkSoon(tabId);
 });
 
+const SPONSOR_CATEGORIES = ['sponsor', 'selfpromo', 'interaction', 'intro', 'outro'];
 const SPONSOR_API = 'https://sponsor.ajay.app/api/skipSegments/';
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (msg?.ytTweaks !== 'sponsor-segments' || !/^[0-9a-f]{4}$/.test(msg.prefix ?? '')) return;
   if (!sender.tab?.url?.startsWith(YOUTUBE)) return;
-  const query = `categories=${encodeURIComponent('["sponsor"]')}&actionTypes=${encodeURIComponent('["skip"]')}`;
-  fetch(`${SPONSOR_API}${msg.prefix}?${query}`)
+  const query = `categories=${encodeURIComponent(JSON.stringify(SPONSOR_CATEGORIES))}&actionTypes=${encodeURIComponent('["skip"]')}`;
+  fetch(`${SPONSOR_API}${msg.prefix}?${query}`, { signal: AbortSignal.timeout(8000) })
     .then(async (res) => {
       if (res.status === 404) return [];
       return res.ok ? res.json() : null;

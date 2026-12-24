@@ -1,16 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104">
   <defs>
-    <linearGradient id="fill" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="82" y2="104">
-      <stop offset="0" stop-color="#5a9bff"/>
-      <stop offset="0.6" stop-color="#2b7fff"/>
-      <stop offset="1" stop-color="#205fbf"/>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f1f1f"/>
+      <stop offset="1" stop-color="#050505"/>
     </linearGradient>
-    <clipPath id="tile"><rect width="104" height="104" rx="22"/></clipPath>
+    <path id="play" d="M32 42Q32 22 49.2 32.3L64.8 41.7Q82 52 64.8 62.3L49.2 71.7Q32 82 32 62Z" fill="none" stroke-width="10" stroke-linejoin="round"/>
   </defs>
-  <g clip-path="url(#tile)">
-    <rect width="104" height="104" fill="#fff" fill-opacity="0.28"/>
-    <rect y="2.5" width="104" height="104" rx="22" fill="url(#fill)"/>
-    <rect y="80" width="104" height="24" fill="url(#fill)"/>
-  </g>
-  <path d="M32 42Q32 22 49.2 32.3L64.8 41.7Q82 52 64.8 62.3L49.2 71.7Q32 82 32 62Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+  <rect width="104" height="104" rx="22" fill="url(#fill)"/>
+  <rect x="1" y="1" width="102" height="102" rx="21" fill="none" stroke="#363636" stroke-width="2"/>
+  <use href="#play" y="4" stroke="#000" stroke-opacity="0.3"/>
+  <use href="#play" y="2" stroke="#000" stroke-opacity="0.3"/>
+  <use href="#play" stroke="#fff"/>
 </svg>

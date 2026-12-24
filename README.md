@@ -27,11 +27,11 @@ No setup and no options page. Open a video, click the button next to the setting
 
 | Option | What it does |
 |---|---|
-| **Volume boost** | Up to 600% for videos that are way too quiet. A small badge on the volume icon shows when it's on. |
+| **Volume boost** | Up to 600% for videos that are way too quiet, with a limiter that keeps loud parts from distorting. A small badge on the volume icon shows when it's on. |
 | **Advanced playback speed** | Anything from 0.1x to 10x, with a slider and quick presets. YouTube's own menu stops at 2x. |
 | **Default quality** | Every video starts at the quality you pick: Auto, Highest, or anything from 144p to 8K. |
 | **Force no autoplay** | The next video never starts on its own. |
-| **Picture-in-picture** | Press <kbd>P</kbd>. |
+| **Picture-in-picture** | Press <kbd>P</kbd>. The key can be turned off. |
 
 ### ⏩ Ads and sponsors
 
@@ -40,6 +40,7 @@ No setup and no options page. Open a video, click the button next to the setting
 | **Ad auto-skip** | Presses Skip the instant it shows up. Unskippable ads are left alone. |
 | **Mute ads** / **Double ad playback speed** | Mutes ads or plays them at 2x, then puts your volume and speed back. |
 | **Sponsor auto-skip** | Jumps over sponsor segments, using the community [SponsorBlock](https://sponsor.ajay.app) database. |
+| **Self-promotion**, **Subscribe reminder**, **Intro** and **Outro auto-skip** | The same for those parts, each with its own switch. Off by default. |
 
 ### 🎧 Audio and subtitles
 
@@ -81,7 +82,7 @@ Works in Chrome and other Chromium browsers (Edge, Brave, Opera, Vivaldi).
 
 No accounts, no tracking, no analytics, no ads. Your settings stay on your device.
 
-The only outside request goes to SponsorBlock, and it sends just the first 4 characters of a hash of the video ID, which matches many videos, so nobody can tell what you're watching. Turn off *Sponsor auto-skip* and nothing leaves your browser at all. Full details in the [privacy policy](privacy-policy.html).
+The only outside request goes to SponsorBlock, and it sends just the first 4 characters of a hash of the video ID, which matches many videos, so nobody can tell what you're watching. Turn off every SponsorBlock skip and nothing leaves your browser at all. Full details in the [privacy policy](privacy-policy.html).
 
 ## 🛠️ How it's built
 

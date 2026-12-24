@@ -3,6 +3,10 @@
 const DEFAULTS = {
   adSkip: true,
   sponsorSkip: true,
+  introSkip: false,
+  outroSkip: false,
+  promoSkip: false,
+  reminderSkip: false,
   originalAudio: true,
   noSubtitles: false,
   noAutoplay: false,
@@ -13,6 +17,7 @@ const DEFAULTS = {
   reloadOnFail: true,
   keepTime: true,
   rememberPaused: true,
+  pipShortcut: true,
   boost: 100,
   speed: 1,
 };
@@ -64,6 +69,7 @@ async function togglePiP() {
 }
 
 document.addEventListener('keydown', (e) => {
+  if (!settings.pipShortcut) return;
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat || e.code !== 'KeyP') return;
   const t = e.target;
   if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
@@ -124,6 +130,14 @@ function pixelBadge(text) {
 const ICONS = {
   adSkip: '<path d="M5 6.3v11.4a1 1 0 0 0 1.5.86l8.2-5.7a1 1 0 0 0 0-1.72L6.5 5.44A1 1 0 0 0 5 6.3ZM19 6v12"/>',
   sponsorSkip: '<path d="m12.1 3.6 8.3 8.3a2 2 0 0 1 0 2.82l-5.8 5.8a2 2 0 0 1-2.82 0l-8.3-8.3A2 2 0 0 1 3 10.8V5a2 2 0 0 1 2-2h5.7a2 2 0 0 1 1.4.6Z"/><circle cx="7.5" cy="7.5" r="1.25"/>',
+  introSkip: '<path d="M5 6v12M9.5 6.3v11.4a1 1 0 0 0 1.5.86l8.2-5.7a1 1 0 0 0 0-1.72L11 5.44a1 1 0 0 0-1.5.86Z"/>',
+  outroSkip: '<path d="M5 21V4h14l-3 4.75 3 4.75H5"/>',
+  promoSkip: '<path d="M6 8h12l1 12H5ZM9 11V7a3 3 0 0 1 6 0v4"/>',
+  reminderSkip: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/>',
+  pipShortcut: '<rect x="2" y="5" width="20" height="14" rx="1.5"/><rect x="13" y="12" width="6" height="4" fill="white" stroke="none"/>',
+  ads: '<circle cx="12" cy="12" r="8.5"/><path stroke-width="1.8" d="M14.6 9.6C14.1 8.6 13.2 8.2 12 8.2c-1.5 0-2.6.6-2.6 1.8s1.1 1.7 2.6 2 2.6.8 2.6 2-1.1 1.8-2.6 1.8c-1.2 0-2.1-.4-2.6-1.4M12 6.5v1.7M12 15.8v1.7"/>',
+  audio: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>',
   originalAudio: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5M16.5 5.5a3.5 3.5 0 0 1 0 5M19.5 3a7 7 0 0 1 0 10"/>',
   adSpeed: '<path d="M3 6.5v11l8-5.5ZM12 6.5v11l8-5.5Z"/>',
   muteAds: '<path fill="white" stroke="none" d="M11.48 2.14 3.91 6.68A6 6 0 0 0 1 11.83v.33a6 6 0 0 0 2.91 5.14l7.57 4.54A1 1 0 0 0 13 21V3a1 1 0 0 0-1.51-.85ZM4.94 8.4 11 4.76v14.46l-6.05-3.63A4 4 0 0 1 3 12.16v-.33a4 4 0 0 1 1.94-3.42Z"/><path d="m16.5 9 6 6M22.5 9l-6 6"/>',
@@ -131,7 +145,7 @@ const ICONS = {
   keepTime: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 3"/>',
   rememberPaused: '<rect x="5" y="3" width="5" height="18" rx="1.5" fill="white" stroke="none"/><rect x="14" y="3" width="5" height="18" rx="1.5" fill="white" stroke="none"/>',
   noAutoplay: '<path d="M3 6h14M3 12h8M3 18h8M15 13.5v6l5-3Z"/>',
-  monoAudio: '<path d="M4 16v-4a8 8 0 0 1 16 0v4"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.5"/>',
+  monoAudio: '<path d="M4 5c6 0 5 7 10 7h6M4 19c6 0 5-7 10-7M17 9l3 3-3 3"/>',
   quality: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',
   theme: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="white"/>',
   language: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5Z"/>',
@@ -194,7 +208,7 @@ const CHOICES = {
     get: () => settings.quality,
     set(value) {
       saveSetting('quality', value);
-      showView('main', true);
+      showView(parentView('quality'), true);
     },
   },
   theme: {
@@ -241,6 +255,21 @@ const CHOICES = {
   },
 };
 
+const GROUPS = {
+  ads: {
+    title: tr('groupAds'),
+    rows: ['adSkip', 'muteAds', 'adSpeed', 'sponsorSkip', 'promoSkip', 'reminderSkip', 'introSkip', 'outroSkip'],
+  },
+  audio: { title: tr('groupAudio'), rows: ['originalAudio', 'monoAudio', 'noSubtitles'] },
+  more: {
+    title: tr('groupMore'),
+    rows: ['noAutoplay', 'keepTime', 'rememberPaused', 'pipShortcut', 'reloadOnFail', 'theme', 'language'],
+  },
+};
+
+const parentView = (view) => Object.keys(GROUPS).find((g) => GROUPS[g].rows.includes(view)) ?? 'main';
+const viewDepth = (view) => (view === 'main' ? 0 : 1 + viewDepth(parentView(view)));
+
 const choiceLabel = (key) => {
   const value = CHOICES[key].get();
   return CHOICES[key].options.find(([v]) => v === value)?.[1] ?? value;
@@ -273,8 +302,24 @@ const toggleRow = (key, iconHtml = icon(ICONS[key])) => `
 const submenuRow = (key, iconHtml) => `
   <div class="ytp-menuitem" role="menuitem" aria-haspopup="true" tabindex="0" data-open="${key}">
     ${iconHtml}
-    <div class="ytp-menuitem-label">${(SLIDERS[key] ?? CHOICES[key]).title}</div>
+    <div class="ytp-menuitem-label">${(SLIDERS[key] ?? CHOICES[key] ?? GROUPS[key]).title}</div>
     <div class="ytp-menuitem-content" data-label="${key}"></div>
+  </div>`;
+
+const groupView = (key) => `
+  <div class="ytp-panel" data-view="${key}">
+    <div class="ytp-panel-header">
+      <div class="ytp-panel-back-button-container">
+        <button class="ytp-button ytp-panel-back-button" aria-label="${tr('back')}"></button>
+      </div>
+      <span class="ytp-panel-title" role="heading" aria-level="2">${GROUPS[key].title}</span>
+    </div>
+    <div class="ytp-panel-menu" role="menu">
+      ${GROUPS[key].rows.map((row) => {
+        if (CHOICES[row]) return submenuRow(row, icon(ICONS[row]));
+        return row === 'noSubtitles' ? toggleRow(row, SUBTITLES_ICON) : toggleRow(row);
+      }).join('')}
+    </div>
   </div>`;
 
 const sliderView = (key) => {
@@ -314,7 +359,7 @@ const sliderView = (key) => {
     </div>`;
 };
 
-const VIEW_WIDTH = { main: 360, boost: 269, speed: 320 };
+const VIEW_WIDTH = { main: 360, ads: 360, audio: 360, more: 360, boost: 269, speed: 320 };
 
 function buildPanel() {
   const el = document.createElement('div');
@@ -324,24 +369,13 @@ function buildPanel() {
     <div class="ytp-popup-content">
       <div class="ytp-panel" data-view="main">
         <div class="ytp-panel-menu" role="menu">
-          ${toggleRow('adSkip')}
-          ${toggleRow('sponsorSkip')}
-          ${toggleRow('originalAudio')}
-          ${toggleRow('noSubtitles', SUBTITLES_ICON)}
-          ${toggleRow('noAutoplay')}
-          ${toggleRow('adSpeed')}
-          ${toggleRow('muteAds')}
-          ${toggleRow('monoAudio')}
-          ${toggleRow('keepTime')}
-          ${toggleRow('rememberPaused')}
-          ${toggleRow('reloadOnFail')}
           ${submenuRow('quality', icon(ICONS.quality))}
-          ${submenuRow('theme', icon(ICONS.theme))}
-          ${submenuRow('language', icon(ICONS.language))}
-          ${submenuRow('boost', BOOST_ICON)}
           ${submenuRow('speed', SPEED_ICON)}
+          ${submenuRow('boost', BOOST_ICON)}
+          ${Object.keys(GROUPS).map((key) => submenuRow(key, icon(ICONS[key]))).join('')}
         </div>
       </div>
+      ${Object.keys(GROUPS).map(groupView).join('')}
       ${sliderView('boost')}
       ${sliderView('speed')}
       ${choiceView('quality')}
@@ -359,11 +393,11 @@ function buildPanel() {
     if (toggle) return saveSetting(toggle.dataset.key, !settings[toggle.dataset.key]);
     const open = t.closest('[data-open]');
     if (open) return showView(open.dataset.open, true);
-    if (t.closest('.ytp-panel-header')) return showView('main', true);
+    if (t.closest('.ytp-panel-header')) return showView(parentView(currentView), true);
     const choice = t.closest('[data-choice]');
     if (choice) {
       const c = CHOICES[choice.dataset.choice];
-      if (c.get() === choice.dataset.value) return showView('main', true);
+      if (c.get() === choice.dataset.value) return showView(parentView(currentView), true);
       return c.set(choice.dataset.value);
     }
     const chip = t.closest('[data-chip]');
@@ -412,12 +446,13 @@ function showView(view, animate = false) {
   panel.classList.toggle('ytp-tweaks-animating', !!old);
   shown.style.height = 'auto';
   shown.style.width = 'max-content';
-  shown.style.width = `${Math.max(width, view === 'main' ? Math.ceil(shown.getBoundingClientRect().width) : 0)}px`;
+  shown.style.width = `${Math.max(width, view === 'main' || GROUPS[view] ? Math.ceil(shown.getBoundingClientRect().width) : 0)}px`;
   width = parseFloat(shown.style.width);
   const ph = player?.clientHeight ?? 400;
   let cap = Math.round(0.82 * ph - 56);
   if (!player?.classList.contains('ytp-big-mode')) cap = Math.min(cap, 414);
   const height = Math.min(shown.scrollHeight, Math.max(100, cap));
+  const dir = viewDepth(view) < viewDepth(currentView) ? -1 : 1;
   currentView = view;
   shown.style.height = `${height}px`;
   const scrollbar = shown.offsetWidth - shown.clientWidth;
@@ -426,7 +461,6 @@ function showView(view, animate = false) {
     shown.style.width = `${width}px`;
   }
   if (old) {
-    const dir = view === 'main' ? -1 : 1;
     shown.style.transform = `translateX(${dir * 100}%)`;
     shown.getBoundingClientRect();
     for (const p of [shown, old]) p.style.transition = SLIDE;
@@ -448,6 +482,8 @@ function showView(view, animate = false) {
   (checked ?? shown.querySelector('.ytp-menuitem, [data-range]'))?.focus({ preventScroll: true });
 }
 
+let openedOn = null;
+
 const isPanelOpen = () => !!panel && panel.style.display !== 'none' && !panel.classList.contains('ytp-tweaks-closing');
 
 const FADE_MS = 100;
@@ -462,6 +498,7 @@ function openPanel() {
   panel.classList.remove('ytp-tweaks-closing');
   renderUI();
   panel.style.display = '';
+  openedOn = currentVideoId();
   showView('main');
   btn.setAttribute('aria-expanded', 'true');
 }
@@ -558,14 +595,19 @@ function injectButtons() {
   if (!pip) return;
   if (menu.nextElementSibling !== pip) menu.after(pip);
   const title = pip.getAttribute('data-tooltip-title');
-  if (title && !title.endsWith(' (p)')) pip.setAttribute('data-tooltip-title', `${title} (p)`);
-  if (pip.getAttribute('aria-keyshortcuts') !== 'p') pip.setAttribute('aria-keyshortcuts', 'p');
+  const plain = title?.replace(/ \(p\)$/, '');
+  const wanted = plain && settings.pipShortcut ? `${plain} (p)` : plain;
+  if (wanted !== title && title) pip.setAttribute('data-tooltip-title', wanted);
+  if (!settings.pipShortcut) pip.removeAttribute('aria-keyshortcuts');
+  else if (pip.getAttribute('aria-keyshortcuts') !== 'p') pip.setAttribute('aria-keyshortcuts', 'p');
 }
 
 /* ---------- Volume booster ---------- */
 
 let audioCtx = null;
 let gainNode = null;
+let limiter = null;
+let limiting = null;
 const hooked = new WeakSet();
 
 function resumeAudio() {
@@ -579,18 +621,30 @@ function applyMono() {
   gainNode.channelInterpretation = 'speakers';
 }
 
+function applyLimiter() {
+  if (!gainNode) return;
+  const on = settings.boost > 100;
+  if (on === limiting) return;
+  limiting = on;
+  gainNode.disconnect();
+  gainNode.connect(on ? limiter : audioCtx.destination);
+}
+
 function applyBoost(video = getVideo()) {
   const gain = settings.boost / 100;
   if (gainNode) gainNode.gain.value = gain;
   applyMono();
+  applyLimiter();
   if (!video || hooked.has(video) || (gain === 1 && !settings.monoAudio)) return resumeAudio();
   if (!navigator.userActivation?.hasBeenActive) return;
   if (!audioCtx) {
     audioCtx = new AudioContext();
     gainNode = audioCtx.createGain();
     gainNode.gain.value = gain;
-    gainNode.connect(audioCtx.destination);
+    limiter = new DynamicsCompressorNode(audioCtx, { threshold: -3, knee: 0, ratio: 20, attack: 0.001, release: 0.1 });
+    limiter.connect(audioCtx.destination);
     applyMono();
+    applyLimiter();
   }
   try {
     audioCtx.createMediaElementSource(video).connect(gainNode);
@@ -699,6 +753,15 @@ function skipAd() {
 
 let sponsor = { videoId: null, segments: [] };
 
+const SKIP_CATEGORIES = {
+  sponsorSkip: 'sponsor',
+  promoSkip: 'selfpromo',
+  reminderSkip: 'interaction',
+  introSkip: 'intro',
+  outroSkip: 'outro',
+};
+const skippedCategories = () => Object.keys(SKIP_CATEGORIES).filter((k) => settings[k]).map((k) => SKIP_CATEGORIES[k]);
+
 const currentVideoId = () => (location.pathname === '/watch' ? new URLSearchParams(location.search).get('v') : null);
 
 async function sha256Hex(text) {
@@ -706,25 +769,36 @@ async function sha256Hex(text) {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function loadSponsorSegments() {
+const SPONSOR_RETRY_MS = [2000, 10000];
+
+async function loadSponsorSegments(attempt = 0) {
   const videoId = currentVideoId();
-  if (!settings.sponsorSkip || !videoId || sponsor.videoId === videoId) return;
+  if (!skippedCategories().length || !videoId || (!attempt && sponsor.videoId === videoId)) return;
   sponsor = { videoId, segments: [] };
   try {
     const prefix = (await sha256Hex(videoId)).slice(0, 4);
     const list = await chrome.runtime.sendMessage({ ytTweaks: 'sponsor-segments', prefix });
-    if (!Array.isArray(list)) return;
+    if (!Array.isArray(list)) {
+      if (attempt < SPONSOR_RETRY_MS.length) {
+        setTimeout(() => {
+          if (currentVideoId() === videoId) loadSponsorSegments(attempt + 1);
+        }, SPONSOR_RETRY_MS[attempt]);
+      }
+      return;
+    }
     const match = list.find((v) => v.videoID === videoId);
-    if (match && sponsor.videoId === videoId) sponsor.segments = match.segments.map((s) => s.segment);
+    if (match && sponsor.videoId === videoId) sponsor.segments = match.segments;
   } catch {
   }
 }
 
 function skipSponsor(video) {
-  if (!settings.sponsorSkip || adShowing() || sponsor.videoId !== currentVideoId()) return;
+  if (!sponsor.segments.length || adShowing() || sponsor.videoId !== currentVideoId()) return;
   const t = video.currentTime;
-  const seg = sponsor.segments.find(([start, end]) => t >= start && t < end - 0.2);
-  if (seg) video.currentTime = Math.min(seg[1], video.duration || seg[1]);
+  const categories = skippedCategories();
+  const endOf = (s) => Math.min(s.segment[1], video.duration || s.segment[1]);
+  const seg = sponsor.segments.find((s) => categories.includes(s.category) && t >= s.segment[0] && t < endOf(s) - 0.2);
+  if (seg) video.currentTime = endOf(seg);
 }
 
 document.addEventListener('timeupdate', (e) => {
@@ -824,7 +898,7 @@ function findPlayer() {
 }
 
 document.addEventListener('yt-navigate-finish', () => {
-  closePanel();
+  if (currentVideoId() !== openedOn) closePanel();
   findPlayer();
   injectButtons();
   loadSponsorSegments();

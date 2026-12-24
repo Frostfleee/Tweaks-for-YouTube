@@ -2,6 +2,21 @@
 
 All notable changes to Tweaks for YouTube.
 
+## [1.2.0] - 2026-12-24
+
+### Added
+- **Self-promotion auto-skip**, **Subscribe reminder auto-skip**, **Intro auto-skip** and **Outro auto-skip**: skip those parts of a video too, using SponsorBlock. Each has its own switch, off by default.
+- **P for picture-in-picture**: a switch for the <kbd>P</kbd> shortcut.
+
+### Changed
+- The menu is grouped: quality, speed and volume boost come first, then *Ads and sponsors*, *Audio and subtitles* and *More*.
+- **Volume boost** runs through a limiter, so loud parts stay much cleaner at high boosts.
+- New black and white icon, and new menu icons.
+
+### Fixed
+- The menu stays open when it's opened while the page is still loading.
+- SponsorBlock is asked again if it couldn't be reached the first time.
+
 ## [1.1.0] - 2026-12-07
 
 ### Fixed
@@ -23,6 +38,7 @@ All notable changes to Tweaks for YouTube.
 - **Force no subtitles**: keeps subtitles off.
 - **Remember paused state**: a paused video stays paused after reloading the page or reopening the browser.
 
+[1.2.0]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
 [1.1.0]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
 [1.0.9]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
 [1.0.8]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
