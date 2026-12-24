@@ -8,10 +8,10 @@
 
 One button in the player bar, one menu that looks exactly like YouTube's own.
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/gkfjidljlaacpcjjhocadlkeloiepebh?style=for-the-badge&logo=googlechrome&logoColor=white&label=Chrome%20Web%20Store&color=2b7fff)](https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh)
-[![Users](https://img.shields.io/chrome-web-store/users/gkfjidljlaacpcjjhocadlkeloiepebh?style=for-the-badge&color=2b7fff)](https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh)
-[![Rating](https://img.shields.io/chrome-web-store/rating/gkfjidljlaacpcjjhocadlkeloiepebh?style=for-the-badge&color=2b7fff)](https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2b7fff?style=for-the-badge)](LICENSE)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/gkfjidljlaacpcjjhocadlkeloiepebh?style=for-the-badge&logo=googlechrome&logoColor=white&label=Chrome%20Web%20Store&color=1f1f1f)](https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh)
+[![Users](https://img.shields.io/chrome-web-store/users/gkfjidljlaacpcjjhocadlkeloiepebh?style=for-the-badge&color=1f1f1f)](https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh)
+[![Rating](https://img.shields.io/chrome-web-store/rating/gkfjidljlaacpcjjhocadlkeloiepebh?style=for-the-badge&color=1f1f1f)](https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1f1f1f?style=for-the-badge)](LICENSE)
 
 [**Install**](https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh) · [Changelog](CHANGELOG.md) · [Privacy](privacy-policy.html) · [Report a bug](../../issues/new/choose)
 
@@ -41,6 +41,7 @@ No setup and no options page. Open a video, click the button next to the setting
 | **Mute ads** / **Double ad playback speed** | Mutes ads or plays them at 2x, then puts your volume and speed back. |
 | **Sponsor auto-skip** | Jumps over sponsor segments, using the community [SponsorBlock](https://sponsor.ajay.app) database. |
 | **Self-promotion**, **Subscribe reminder**, **Intro** and **Outro auto-skip** | The same for those parts, each with its own switch. Off by default. |
+| **SponsorBlock notifications** | Says what was skipped, with an **Undo** button that brings that part back. |
 
 ### 🎧 Audio and subtitles
 

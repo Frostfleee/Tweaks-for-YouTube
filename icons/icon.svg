@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104">
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 104 104">
   <defs>
     <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f1f1f"/>
       <stop offset="1" stop-color="#050505"/>
     </linearGradient>
-    <path id="play" d="M32 42Q32 22 49.2 32.3L64.8 41.7Q82 52 64.8 62.3L49.2 71.7Q32 82 32 62Z" fill="none" stroke-width="10" stroke-linejoin="round"/>
   </defs>
   <rect width="104" height="104" rx="22" fill="url(#fill)"/>
   <rect x="1" y="1" width="102" height="102" rx="21" fill="none" stroke="#363636" stroke-width="2"/>
-  <use href="#play" y="4" stroke="#000" stroke-opacity="0.3"/>
-  <use href="#play" y="2" stroke="#000" stroke-opacity="0.3"/>
-  <use href="#play" stroke="#fff"/>
+  <path d="M32 46Q32 26 49.2 36.3L64.8 45.7Q82 56 64.8 66.3L49.2 75.7Q32 86 32 66Z" fill="none" stroke="#000" stroke-opacity="0.3" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M32 44Q32 24 49.2 34.3L64.8 43.7Q82 54 64.8 64.3L49.2 73.7Q32 84 32 64Z" fill="none" stroke="#000" stroke-opacity="0.3" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M32 42Q32 22 49.2 32.3L64.8 41.7Q82 52 64.8 62.3L49.2 71.7Q32 82 32 62Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
 </svg>

@@ -51,6 +51,55 @@
   display: none;
 }
 
+.ytp-tweaks-undo button {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: #3ea6ff;
+  font: 500 14px/36px Roboto, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ytp-tweaks-message {
+  position: fixed;
+  left: 16px;
+  bottom: 112px;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  min-width: 256px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #0f0f0f;
+  color: #f1f1f1;
+  font: 400 14px/20px Roboto, Arial, sans-serif;
+  animation: ytp-tweaks-message-in 200ms ease-out;
+}
+html[dark] .ytp-tweaks-message {
+  background: #f1f1f1;
+  color: #0f0f0f;
+}
+@keyframes ytp-tweaks-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+html[dark] .ytp-tweaks-undo button {
+  color: #065fd4;
+}
+.ytp-tweaks-undo button:hover,
+.ytp-tweaks-undo button:focus-visible {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
 .ytp-tweaks-panel .ytp-panel {
   overflow-x: hidden;
   overflow-y: auto;

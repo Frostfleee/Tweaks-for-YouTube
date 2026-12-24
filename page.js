@@ -380,8 +380,23 @@
     }, true);
   }
 
+  function runCommand(command) {
+    try {
+      document.querySelector('ytd-app')?.handleCommandWithCommandHandler?.(command);
+    } catch (err) {
+      console.error('[yt-tweaks] message', err);
+    }
+  }
+
+  function showMessage(text, durationSeconds) {
+    runCommand({ hideSnackbarCommand: {} });
+    runCommand({ showSnackbarCommand: { content: { snackbarViewModel: { text: { content: text } } }, durationSeconds } });
+  }
+
   window.addEventListener('message', (e) => {
     if (e.source !== window) return;
+    if (e.data?.ytTweaks === 'show-message') showMessage(String(e.data.text), Number(e.data.seconds));
+    if (e.data?.ytTweaks === 'hide-message') runCommand({ hideSnackbarCommand: {} });
     if (e.data?.ytTweaks === 'no-subtitles') noSubtitles.set(!!e.data.on);
     if (e.data?.ytTweaks === 'no-autoplay') noAutoplay.set(!!e.data.on);
     if (e.data?.ytTweaks === 'quality' && e.data.value !== quality) {

@@ -2,6 +2,19 @@
 
 All notable changes to Tweaks for YouTube.
 
+## [1.2.1] - 2026-12-24
+
+### Added
+- **SponsorBlock notifications**: a message says what was skipped, with an **Undo** button that goes back and plays that part. It has its own switch, on by default.
+
+### Changed
+- <kbd>P</kbd> opens picture-in-picture only when there's a video on screen.
+- Going back from a submenu with the keyboard returns to the row that opened it.
+- **Default quality** has the same small 4K and HD labels as YouTube's Quality menu, with Auto at the end.
+
+### Fixed
+- The Tweaks button works while YouTube is still finishing loading the page.
+
 ## [1.2.0] - 2026-12-24
 
 ### Added
@@ -38,6 +51,7 @@ All notable changes to Tweaks for YouTube.
 - **Force no subtitles**: keeps subtitles off.
 - **Remember paused state**: a paused video stays paused after reloading the page or reopening the browser.
 
+[1.2.1]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
 [1.2.0]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
 [1.1.0]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh
 [1.0.9]: https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh

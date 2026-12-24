@@ -1,46 +1,140 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tweaks for YouTube – Privacy Policy</title>
 <style>
-  :root { --bg: #ffffff; --fg: #1f1f1f; --muted: #5f6368; --line: #e3e3e3; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #161616; --fg: #ececec; --muted: #a0a0a0; --line: #2e2e2e; } }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  h2 { font-size: 18px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .muted { color: var(--muted); }
-  code { font-size: 14px; }
+  :root { color-scheme: light dark; --bg: #fff; --fg: #0f0f0f; --muted: #606060; --line: rgba(0, 0, 0, .1); --soft: #f2f2f2; --hover: #e5e5e5; --link: #065fd4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f0f0f; --fg: #f1f1f1; --muted: #aaa; --line: rgba(255, 255, 255, .2); --soft: #272727; --hover: #3f3f3f; --link: #3ea6ff; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.65 Roboto, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, p { margin: 0; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  strong { font-weight: 500; }
+
+  .top { position: sticky; top: 0; z-index: 5; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: var(--bg); }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; letter-spacing: -.3px; color: var(--fg); }
+  .logo:hover { text-decoration: none; }
+  .logo svg { width: 26px; height: 26px; }
+  .store { height: 36px; padding: 0 16px; border-radius: 18px; background: var(--soft); color: var(--fg); font-weight: 500; font-size: 14px; line-height: 36px; white-space: nowrap; }
+  .store:hover { background: var(--hover); text-decoration: none; }
+
+  .wrap { display: grid; grid-template-columns: 256px minmax(0, 1fr); }
+  .side { position: sticky; top: 56px; height: calc(100vh - 56px); padding: 12px; }
+  .side a { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 12px; border-radius: 10px; color: var(--fg); font-size: 14px; white-space: nowrap; }
+  .side a:hover { background: var(--soft); text-decoration: none; }
+  .side a.on { background: var(--soft); font-weight: 500; }
+  .side svg { width: 22px; height: 22px; flex: none; }
+
+  main { max-width: 960px; padding: 32px 40px 120px; }
+  h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.035em; font-weight: 700; margin-bottom: 8px; }
+  .date { color: var(--muted); font-size: 14px; }
+  .lead { font-size: 17px; max-width: 720px; margin-top: 20px; }
+  section { margin-top: 36px; }
+  h2 { font-size: 16px; line-height: 1.3; font-weight: 500; margin-bottom: 12px; }
+  .group { background: var(--soft); border-radius: 16px; }
+  .group > * { padding: 18px 24px; }
+  .group > * + * { border-top: 1px solid var(--line); }
+  .text p + p { margin-top: 16px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .row b { display: block; font-weight: 500; }
+  .row span { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .row > span { flex: none; max-width: 270px; text-align: right; }
+
+  @media (max-width: 1000px) {
+    .wrap { display: block; }
+    .side { display: none; }
+    main { margin: 0 auto; padding: 24px 24px 80px; }
+  }
+  @media (max-width: 640px) {
+    .top { padding: 0 16px; }
+    main { padding: 16px 16px 80px; }
+    h1 { font-size: 36px; }
+    .group > * { padding: 16px 20px; }
+    .row { display: block; }
+    .row > span { max-width: none; margin-top: 6px; text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Tweaks for YouTube: Privacy Policy</h1>
-  <p class="muted">Last updated: December 24, 2026</p>
+<header class="top">
+  <a class="logo" href="#top"><svg viewBox="19 18 68 68" aria-hidden="true"><path d="M32 42Q32 22 49.2 32.3L64.8 41.7Q82 52 64.8 62.3L49.2 71.7Q32 82 32 62Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>Tweaks for YouTube</a>
+  <a class="store" href="https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh">Chrome Web Store</a>
+</header>
+<div class="wrap">
+  <nav class="side" aria-label="Sections">
+    <a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Overview</a>
+    <a href="#device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20.5h8"/></svg>What stays on your device</a>
+    <a href="#request"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>The one network request</a>
+    <a href="#permissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>Permissions</a>
+    <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Changes and contact</a>
+  </nav>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="date">Last updated: December 24, 2026</p>
+    <p class="lead">Tweaks for YouTube is a browser extension that adds playback options to youtube.com. It does not collect, sell or share any personal information, and it has no accounts, analytics, tracking or ads.</p>
 
-  <p>Tweaks for YouTube is a browser extension that adds playback options to youtube.com. It does not collect, sell or share any personal information, and it has no accounts, analytics, tracking or ads.</p>
+    <section id="device">
+      <h2>What stays on your device</h2>
+      <div class="group">
+        <p>Everything the extension remembers is saved by your own browser. None of it is sent to the developer or anyone else.</p>
+        <div class="row"><div><b>Your settings</b><span>Chrome's extension storage</span></div><span>To clear it: uninstall the extension</span></div>
+        <div class="row"><div><b>Your spot in the playing video</b><span>That tab's storage</span></div><span>To clear it: close the tab, or turn off Keep duration on reload</span></div>
+        <div class="row"><div><b>Videos you left paused</b><span>YouTube's storage in your browser: up to 50, for up to 14 days</span></div><span>To clear it: turn off Remember paused state</span></div>
+        <p>Site theme and Site language change YouTube's own preference cookie, the same one YouTube's menu changes.</p>
+      </div>
+    </section>
 
-  <h2>What stays on your device</h2>
-  <p>Your settings (for example volume boost, playback speed and which features are on) are saved with Chrome's own storage, on your device only. They are never sent to the developer or anyone else. Uninstalling the extension deletes them.</p>
+    <section id="request">
+      <h2>The one network request</h2>
+      <div class="group">
+        <div class="text">
+          <p>When an option that skips parts of a video is on (sponsors, self-promotion, subscribe reminders, intros or outros) and you open a video, the extension asks the public <a href="https://sponsor.ajay.app">SponsorBlock</a> database for that video's segments. It sends only the <strong>first 4 characters of a SHA-256 hash</strong> of the video ID. That prefix matches many videos, so SponsorBlock cannot tell which one you are watching. The extension picks the right video out of the answer on your device.</p>
+          <p>Like any website, SponsorBlock's server receives your IP address with the request. Its own <a href="https://gist.github.com/ajayyy/aa9f8ded2b573d4f73a3ffa0ef74f796">privacy policy</a> applies to that. Turn those options off in the extension's menu and no request is made at all.</p>
+          <p>Segment data is provided by SponsorBlock under the CC BY-NC-SA 4.0 license.</p>
+        </div>
+      </div>
+    </section>
 
-  <h2>The one network request: SponsorBlock</h2>
-  <p>When an option that skips parts of a video is on (sponsors, self-promotion, subscribe reminders, intros or outros) and you open a video, the extension asks the public <a href="https://sponsor.ajay.app">SponsorBlock</a> database for that video's segments. To protect your privacy, it sends only the <strong>first 4 characters of a SHA-256 hash</strong> of the video ID. That prefix matches many videos, so SponsorBlock cannot tell which video you are watching. The extension picks the right video out of the answer on your device.</p>
-  <p>Like any website, SponsorBlock's server receives your IP address with the request. Its own privacy policy applies to that: <a href="https://gist.github.com/ajayyy/aa9f8ded2b573d4f73a3ffa0ef74f796">SponsorBlock privacy policy</a>. Turn those options off in the extension's menu and no request is made at all.</p>
-  <p>Segment data is provided by SponsorBlock under the CC BY-NC-SA 4.0 license.</p>
+    <section id="permissions">
+      <h2>Permissions</h2>
+      <div class="group">
+        <div class="row"><div><b>storage</b><span>Saves your settings on your device.</span></div></div>
+        <div class="row"><div><b>Access to www.youtube.com</b><span>Adds the extension's controls to the YouTube player. It runs on no other site.</span></div></div>
+      </div>
+    </section>
 
-  <h2>Permissions</h2>
-  <ul>
-    <li><strong>storage</strong>: saves your settings on your device.</li>
-    <li><strong>Access to www.youtube.com</strong>: adds the extension's controls to the YouTube player. It runs on no other site.</li>
-  </ul>
-
-  <h2>Changes</h2>
-  <p>If this policy changes, the new version will be posted here with a new date.</p>
-
-  <h2>Contact</h2>
-  <p>Questions? Use the support link on the extension's Chrome Web Store page.</p>
-</main>
+    <section id="contact">
+      <h2>Changes and contact</h2>
+      <div class="group">
+        <div class="row"><div><b>If this policy changes</b><span>The new version will be posted here with a new date.</span></div></div>
+        <div class="row"><div><b>Questions?</b><span>Use the support link on the extension's <a href="https://chromewebstore.google.com/detail/tweaks-for-youtube/gkfjidljlaacpcjjhocadlkeloiepebh">Chrome Web Store page</a>.</span></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  // Highlights the section being read. A clicked link stays highlighted until the reader scrolls.
+  const sections = [...document.querySelectorAll('section')];
+  const links = [...document.querySelectorAll('.side a')];
+  let clicked = -1;
+  function update() {
+    let on = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) on = i + 1; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) on = sections.length;
+    if (scrollY < 40) on = 0;
+    if (clicked >= 0) on = clicked;
+    links.forEach((a, i) => a.classList.toggle('on', i === on));
+  }
+  links.forEach((a, i) => a.addEventListener('click', () => { clicked = i; update(); }));
+  for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, () => { clicked = -1; }, { passive: true });
+  addEventListener('scroll', update, { passive: true });
+  update();
+</script>
 </body>
 </html>

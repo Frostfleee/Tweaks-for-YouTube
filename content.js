@@ -7,6 +7,7 @@ const DEFAULTS = {
   outroSkip: false,
   promoSkip: false,
   reminderSkip: false,
+  skipMessage: true,
   originalAudio: true,
   noSubtitles: false,
   noAutoplay: false,
@@ -59,12 +60,15 @@ const bindTooltips = () => window.postMessage({ ytTweaks: 'bind-tooltips' }, '*'
 
 /* ---------- Picture in Picture shortcut ---------- */
 
+const pipVideo = () => [getVideo(), ...document.querySelectorAll('video')]
+  .find((v) => v?.readyState && v.getClientRects().length && !v.closest('ytd-video-preview'));
+
 async function togglePiP() {
   if (document.pictureInPictureElement) {
     await document.exitPictureInPicture().catch(() => {});
     return;
   }
-  const video = getVideo();
+  const video = pipVideo();
   if (video) await video.requestPictureInPicture().catch((e) => console.error('[yt-tweaks] pip', e));
 }
 
@@ -73,6 +77,7 @@ document.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat || e.code !== 'KeyP') return;
   const t = e.target;
   if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+  if (!document.pictureInPictureElement && !pipVideo()) return;
   e.preventDefault();
   togglePiP();
 }, true);
@@ -134,6 +139,7 @@ const ICONS = {
   outroSkip: '<path d="M5 21V4h14l-3 4.75 3 4.75H5"/>',
   promoSkip: '<path d="M6 8h12l1 12H5ZM9 11V7a3 3 0 0 1 6 0v4"/>',
   reminderSkip: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/>',
+  skipMessage: '<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 10.5h8"/>',
   pipShortcut: '<rect x="2" y="5" width="20" height="14" rx="1.5"/><rect x="13" y="12" width="6" height="4" fill="white" stroke="none"/>',
   ads: '<circle cx="12" cy="12" r="8.5"/><path stroke-width="1.8" d="M14.6 9.6C14.1 8.6 13.2 8.2 12 8.2c-1.5 0-2.6.6-2.6 1.8s1.1 1.7 2.6 2 2.6.8 2.6 2-1.1 1.8-2.6 1.8c-1.2 0-2.1-.4-2.6-1.4M12 6.5v1.7M12 15.8v1.7"/>',
   audio: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
@@ -197,13 +203,16 @@ function writePref(pref) {
   location.reload();
 }
 
+const qualityTag = (text) => ` <sup class="ytp-swatch-color-white">${text}</sup>`;
+
 const CHOICES = {
   quality: {
     title: tr('quality'),
     width: 260,
     options: [
-      ['auto', tr('auto')], ['highest', tr('highest')], ['4320', '4320p (8K)'], ['2160', '2160p (4K)'],
-      ['1440', '1440p'], ['1080', '1080p'], ['720', '720p'], ['480', '480p'], ['360', '360p'], ['240', '240p'], ['144', '144p'],
+      ['highest', tr('highest')], ['4320', `4320p${qualityTag('8K')}`], ['2160', `2160p${qualityTag('4K')}`],
+      ['1440', `1440p${qualityTag('HD')}`], ['1080', `1080p${qualityTag('HD')}`], ['720', '720p'], ['480', '480p'],
+      ['360', '360p'], ['240', '240p'], ['144', '144p'], ['auto', tr('auto')],
     ],
     get: () => settings.quality,
     set(value) {
@@ -258,7 +267,7 @@ const CHOICES = {
 const GROUPS = {
   ads: {
     title: tr('groupAds'),
-    rows: ['adSkip', 'muteAds', 'adSpeed', 'sponsorSkip', 'promoSkip', 'reminderSkip', 'introSkip', 'outroSkip'],
+    rows: ['adSkip', 'muteAds', 'adSpeed', 'sponsorSkip', 'promoSkip', 'reminderSkip', 'introSkip', 'outroSkip', 'skipMessage'],
   },
   audio: { title: tr('groupAudio'), rows: ['originalAudio', 'monoAudio', 'noSubtitles'] },
   more: {
@@ -453,6 +462,7 @@ function showView(view, animate = false) {
   if (!player?.classList.contains('ytp-big-mode')) cap = Math.min(cap, 414);
   const height = Math.min(shown.scrollHeight, Math.max(100, cap));
   const dir = viewDepth(view) < viewDepth(currentView) ? -1 : 1;
+  const opener = dir < 0 ? shown.querySelector(`[data-open="${currentView}"]`) : null;
   currentView = view;
   shown.style.height = `${height}px`;
   const scrollbar = shown.offsetWidth - shown.clientWidth;
@@ -477,9 +487,9 @@ function showView(view, animate = false) {
   }
   panel.style.width = `${width}px`;
   panel.style.height = `${height}px`;
-  const checked = shown.querySelector('[data-choice][aria-checked="true"]');
-  if (checked) shown.scrollTop = checked.offsetTop - (shown.clientHeight - checked.offsetHeight) / 2;
-  (checked ?? shown.querySelector('.ytp-menuitem, [data-range]'))?.focus({ preventScroll: true });
+  const target = opener ?? shown.querySelector('[data-choice][aria-checked="true"]');
+  if (target) shown.scrollTop = target.offsetTop - (shown.clientHeight - target.offsetHeight) / 2;
+  (target ?? shown.querySelector('.ytp-menuitem, [data-range]'))?.focus({ preventScroll: true });
 }
 
 let openedOn = null;
@@ -517,10 +527,26 @@ function closePanel(focusButton = false) {
 }
 
 let swallowClick = false;
+
+const onBarePage = (e) => e.isTrusted && e.target === document.documentElement;
+function isOver(el, e, slack = 0) {
+  const r = el?.getBoundingClientRect();
+  return !!r?.width && e.clientX >= r.left - slack && e.clientX <= r.right + slack
+    && e.clientY >= r.top - slack && e.clientY <= r.bottom + slack;
+}
+const overMenuButton = (e) => isOver(document.querySelector(`.${MENU_CLASS}`), e, 4);
+
+document.addEventListener('click', (e) => {
+  if (!onBarePage(e) || !overMenuButton(e)) return;
+  if (isPanelOpen()) closePanel();
+  else openPanel();
+}, true);
+
 document.addEventListener('pointerdown', (e) => {
   swallowClick = false;
   if (!isPanelOpen()) return;
   if (panel.contains(e.target) || e.target.closest?.(`.${MENU_CLASS}`)) return;
+  if (onBarePage(e) && (isOver(panel, e) || overMenuButton(e))) return;
   closePanel();
   if (player?.contains(e.target) && !e.target.closest('.ytp-chrome-bottom, .ytp-chrome-top')) {
     swallowClick = true;
@@ -561,7 +587,7 @@ function renderUI() {
   }
   for (const key of Object.keys(CHOICES)) {
     const value = CHOICES[key].get();
-    panel.querySelector(`[data-label="${key}"]`).textContent = choiceLabel(key);
+    panel.querySelector(`[data-label="${key}"]`).innerHTML = choiceLabel(key);
     for (const row of panel.querySelectorAll(`[data-choice="${key}"]`)) {
       row.setAttribute('aria-checked', String(row.dataset.value === value));
     }
@@ -752,6 +778,7 @@ function skipAd() {
 /* ---------- Sponsor auto-skipper ---------- */
 
 let sponsor = { videoId: null, segments: [] };
+let undone = new Set();
 
 const SKIP_CATEGORIES = {
   sponsorSkip: 'sponsor',
@@ -774,6 +801,7 @@ const SPONSOR_RETRY_MS = [2000, 10000];
 async function loadSponsorSegments(attempt = 0) {
   const videoId = currentVideoId();
   if (!skippedCategories().length || !videoId || (!attempt && sponsor.videoId === videoId)) return;
+  if (sponsor.videoId !== videoId) undone = new Set();
   sponsor = { videoId, segments: [] };
   try {
     const prefix = (await sha256Hex(videoId)).slice(0, 4);
@@ -797,8 +825,107 @@ function skipSponsor(video) {
   const t = video.currentTime;
   const categories = skippedCategories();
   const endOf = (s) => Math.min(s.segment[1], video.duration || s.segment[1]);
-  const seg = sponsor.segments.find((s) => categories.includes(s.category) && t >= s.segment[0] && t < endOf(s) - 0.2);
-  if (seg) video.currentTime = endOf(seg);
+  const seg = sponsor.segments.find((s) => categories.includes(s.category) && !undone.has(s)
+    && t >= s.segment[0] && t < endOf(s) - 0.2);
+  if (!seg) return;
+  const end = endOf(seg);
+  video.currentTime = end;
+  if (settings.skipMessage) showSkipMessage(video, seg, end);
+}
+
+const MESSAGE_SECONDS = 5;
+const MESSAGE_WAIT_MS = 8000;
+let message = null;
+let messageTimer = 0;
+
+function showSkipMessage(video, seg, end) {
+  const chained = message && message.videoId === sponsor.videoId && Math.abs(seg.segment[0] - message.end) < 1;
+  const key = Object.keys(SKIP_CATEGORIES).find((k) => SKIP_CATEGORIES[k] === seg.category);
+  removeUndo();
+  const own = !!document.fullscreenElement;
+  message = {
+    own,
+    video,
+    videoId: sponsor.videoId,
+    start: chained ? message.start : seg.segment[0],
+    end,
+    text: tr(`${key}ped`),
+    until: Date.now() + (own ? MESSAGE_SECONDS * 1000 : MESSAGE_WAIT_MS),
+    shown: false,
+  };
+  if (own) showOwnBox(message.text);
+  else window.postMessage({ ytTweaks: 'show-message', text: message.text, seconds: MESSAGE_SECONDS }, '*');
+  clearInterval(messageTimer);
+  messageTimer = setInterval(tendMessage, 50);
+}
+
+const removeUndo = () => {
+  for (const el of document.querySelectorAll('.ytp-tweaks-message, .ytp-tweaks-undo')) el.remove();
+};
+
+function showOwnBox(text) {
+  const box = document.createElement('div');
+  box.className = 'ytp-tweaks-message';
+  box.setAttribute('role', 'status');
+  const label = document.createElement('span');
+  label.textContent = text;
+  box.append(label, buildUndo());
+  const root = document.fullscreenElement;
+  (root === document.documentElement ? document.body : root).append(box);
+}
+
+function hideMessage() {
+  clearInterval(messageTimer);
+  removeUndo();
+  if (message?.shown) window.postMessage({ ytTweaks: 'hide-message' }, '*');
+  message = null;
+}
+
+function tendMessage() {
+  if (currentVideoId() !== message.videoId) return hideMessage();
+  if (message.own) {
+    if (Date.now() > message.until) hideMessage();
+    return;
+  }
+  const box = document.querySelector('snackbar-container .ytSnackbarContainerOpened');
+  const ours = box?.querySelector('.snackbarViewModelTitle')?.textContent.trim() === message.text;
+  if (ours) {
+    message.shown = true;
+    if (!box.querySelector('.ytp-tweaks-undo')) box.querySelector('.snackbarViewModelEngagementBarWrapper')?.append(buildUndo());
+  } else if (message.shown || Date.now() > message.until) {
+    clearInterval(messageTimer);
+    removeUndo();
+    message = null;
+  }
+}
+
+function buildUndo() {
+  const wrap = document.createElement('div');
+  wrap.className = 'snackbarViewModelButtonClassWrapper ytp-tweaks-undo';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = tr('undo');
+  for (const type of ['pointerdown', 'mousedown', 'touchstart', 'keydown', 'keyup']) {
+    btn.addEventListener(type, (e) => e.stopPropagation());
+  }
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    undoSkip();
+  });
+  wrap.append(btn);
+  return wrap;
+}
+
+function undoSkip() {
+  if (!message) return;
+  const { video, start, end } = message;
+  for (const s of sponsor.segments) {
+    if (s.segment[0] < end && s.segment[1] > start) undone.add(s);
+  }
+  const ended = video.ended;
+  video.currentTime = start;
+  if (ended) video.play().catch(() => {});
+  hideMessage();
 }
 
 document.addEventListener('timeupdate', (e) => {
@@ -899,6 +1026,7 @@ function findPlayer() {
 
 document.addEventListener('yt-navigate-finish', () => {
   if (currentVideoId() !== openedOn) closePanel();
+  if (message && currentVideoId() !== message.videoId) hideMessage();
   findPlayer();
   injectButtons();
   loadSponsorSegments();
